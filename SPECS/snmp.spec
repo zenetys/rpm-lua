@@ -5,7 +5,7 @@
 %{!?lua_version:%global lua_version %(lua -e 'print(string.sub(_VERSION, 5))' || echo 0)}
 %global luazver %(x=%{lua_version}; echo ${x/.})
 
-%define lua_snmp_version 1.1.1-1
+%define lua_snmp_version 1.1.2-1
 %define lua_snmp_xprefix luasnmp-%{lua_snmp_version}
 %define lua_snmp_rpm_version %(x=%{lua_snmp_version}; echo ${x%%-*})
 %define lua_snmp_rpm_release %(x=%{lua_snmp_version}; echo ${x##*-})
