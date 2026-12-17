@@ -4,6 +4,7 @@
 | <nobr>lua54z-curl</nobr> | <nobr>el9, el10</nobr> |
 | <nobr>lua54z-print_r</nobr> | <nobr>el9, el10</nobr> |
 | <nobr>lua54z-snmp</nobr> | <nobr>el9, el10</nobr> |
+| <nobr>lua54z-zlib</nobr> | <nobr>el9, el10</nobr> |
 <br/>
 
 
