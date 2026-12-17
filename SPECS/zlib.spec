@@ -1,9 +1,11 @@
-# Supported targets: el9, el10
+# Supported targets: el8, el9, el10
 
 %global source_date_epoch_from_changelog 0
 
 %{!?lua_version:%global lua_version %(lua -e 'print(string.sub(_VERSION, 5))' || echo 0)}
 %global luazver %(x=%{lua_version}; echo ${x/.})
+# el8 has no lua-rpm-macros
+%{!?lua_libdir:%global lua_libdir %{_libdir}/lua/%{lua_version}}
 
 %define lua_zlib_version 1.4
 %define lua_zlib_xprefix lua-zlib-%{lua_zlib_version}
@@ -20,9 +22,16 @@ Source0: https://github.com/brimworks/lua-zlib/archive/refs/tags/v%{lua_zlib_ver
 BuildRequires: gcc
 BuildRequires: lua
 BuildRequires: lua-devel
+%if 0%{?rhel} >= 9
 BuildRequires: lua-rpm-macros
+%endif
 BuildRequires: make
 BuildRequires: zlib-devel
+
+%if 0%{?rhel} == 8
+# el9 and later generate it with lua-rpm-macros
+Requires: lua(abi) = %{lua_version}
+%endif
 
 %description
 Simple streaming interface to zlib for Lua: deflate, inflate, gzip and
